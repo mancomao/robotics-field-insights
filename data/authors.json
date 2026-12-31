@@ -1,0 +1,403 @@
+{
+  "version": 1,
+  "dimension": "authors",
+  "entries": [
+    {
+      "id": "d785eeb7448346b7",
+      "name": "专业机器人二开",
+      "count": 2,
+      "history": [
+        {
+          "id": "note-6b34a50f000000001b02bf4e",
+          "date": "2026-12-30",
+          "dateLabel": "2026-12-30",
+          "added": "2026-12-31",
+          "author": "专业机器人二开",
+          "authorId": "d785eeb7448346b7",
+          "source": "小红书",
+          "category": "工程与技术",
+          "title": "机器狗走姿怪，调了一轮训练参数，问题却在关节编号",
+          "summary": "走姿异常的原因在关节排序。训练程序和真机接口用的顺序不同。",
+          "url": "https://www.xiaohongshu.com/explore/6b34a50f000000001b02bf4e",
+          "topics": [
+            "真机排障",
+            "二次开发"
+          ],
+          "companies": {
+            "宇树科技": "产品使用 · Go2 调试"
+          }
+        },
+        {
+          "id": "note-6b3397a0000000000e002d2a",
+          "date": "2026-12-30",
+          "dateLabel": "2026-12-30",
+          "added": "2026-12-31",
+          "author": "专业机器人二开",
+          "authorId": "d785eeb7448346b7",
+          "source": "小红书",
+          "category": "产品与交付",
+          "title": "客户想省一台工控机，改完机器狗谁保修？",
+          "summary": "工程师先和客户划清保修边界，再决定怎么加装云台。",
+          "url": "https://www.xiaohongshu.com/explore/6b3397a0000000000e002d2a",
+          "topics": [
+            "二次开发",
+            "交付责任"
+          ],
+          "companies": {}
+        }
+      ]
+    },
+    {
+      "id": "08f2fcd0bd5e9a16",
+      "name": "Hanjiang Hu 等",
+      "count": 1,
+      "history": [
+        {
+          "id": "story-2026-12-31-6",
+          "date": "2026-12-29",
+          "dateLabel": "2026.12.29 · 预印本",
+          "added": "2026-12-31",
+          "author": "Hanjiang Hu 等",
+          "authorId": "08f2fcd0bd5e9a16",
+          "source": "RS2R · Persim Labs",
+          "category": "工程与技术",
+          "title": "一个选段零错音，换台琴还要练几遍？",
+          "summary": "机器人在一段钢琴曲里弹错 93 次。研究团队让它用每次真机弹奏的偏差去修正模拟器，再回到琴上试。五轮后，这段曲子零错音。换一台琴还要练多久，这次实验没回答。",
+          "url": "https://arxiv.org/abs/2612.46234",
+          "topics": [
+            "仿真与真机",
+            "模型泛化"
+          ],
+          "companies": {
+            "Persim Labs": "研究署名 · RS2R"
+          }
+        }
+      ]
+    },
+    {
+      "id": "830999af179b3aa7",
+      "name": "Linquan Song 等",
+      "count": 1,
+      "history": [
+        {
+          "id": "story-2026-12-31-8",
+          "date": "",
+          "dateLabel": "2026 · 期刊论文",
+          "added": "2026-12-31",
+          "author": "Linquan Song 等",
+          "authorId": "830999af179b3aa7",
+          "source": "Luyang Zhao",
+          "category": "工程与技术",
+          "title": "有限的安装空间，能换来多大行程？",
+          "summary": "啄木鸟能把很长的舌骨弯起来收好。研究团队借用了这个办法，让一段气动肌肉在有限空间里缩回更长的距离。真要装上机械手，还得看挂上工具以后，它能拉动多远。",
+          "url": "https://www.sciencedirect.com/science/article/pii/S1385894726106706",
+          "topics": [
+            "机械设计"
+          ],
+          "companies": {}
+        }
+      ]
+    },
+    {
+      "id": "19753ca70c88a130",
+      "name": "Yifu Yuan",
+      "count": 1,
+      "history": [
+        {
+          "id": "story-2026-12-31-7",
+          "date": "",
+          "dateLabel": "2025–2026 · 论文对读",
+          "added": "2026-12-31",
+          "author": "Yifu Yuan",
+          "authorId": "19753ca70c88a130",
+          "source": "Yifu Yuan",
+          "category": "工程与技术",
+          "title": "从指出一个位置，到每一步都能找回目标",
+          "summary": "桌上有两个相似的杯子，机器人抓错了，可能一开始就认错，也可能换了视角就跟丢了。把 Yifu Yuan 参与的两篇工作放在一起看，可以把第一次指认和后来的跟踪分开测试。",
+          "url": "https://arxiv.org/abs/2508.13998",
+          "topics": [
+            "感知与抓取"
+          ],
+          "companies": {}
+        }
+      ]
+    },
+    {
+      "id": "be6383776268d91e",
+      "name": "交大渣渣博（科研干货版）",
+      "count": 1,
+      "history": [
+        {
+          "id": "note-6b3457a8000000000d03ba0d",
+          "date": "2026-12-30",
+          "dateLabel": "2026-12-30",
+          "added": "2026-12-31",
+          "author": "交大渣渣博（科研干货版）",
+          "authorId": "be6383776268d91e",
+          "source": "小红书",
+          "category": "工程与技术",
+          "title": "大模型写得出控制程序，机器人来得及等吗？",
+          "summary": "博主追问现场生成控制程序的速度能否满足实时要求。",
+          "url": "https://www.xiaohongshu.com/explore/6b3457a8000000000d03ba0d",
+          "topics": [
+            "实时控制",
+            "模型泛化"
+          ],
+          "companies": {}
+        }
+      ]
+    },
+    {
+      "id": "73790e03388be8e9",
+      "name": "凯哥租赁圈",
+      "count": 1,
+      "history": [
+        {
+          "id": "note-6b34bbf0000000000d03a5ec",
+          "date": "2026-12-30",
+          "dateLabel": "2026-12-30",
+          "added": "2026-12-31",
+          "author": "凯哥租赁圈",
+          "authorId": "73790e03388be8e9",
+          "source": "小红书",
+          "category": "销售与市场",
+          "title": "手里有 20 台机器人，为什么只敢接 5 场年会？",
+          "summary": "按博主的假设，5 名技术员没外援时，20 台机器人也只能同时跑 5 场。",
+          "url": "https://www.xiaohongshu.com/explore/6b34bbf0000000000d03a5ec",
+          "topics": [
+            "租赁运营",
+            "交付人力"
+          ],
+          "companies": {}
+        }
+      ]
+    },
+    {
+      "id": "9ecdccbd8343b8c9",
+      "name": "婷婷爱成长",
+      "count": 1,
+      "history": [
+        {
+          "id": "note-6b2dc8bc0000000026013866",
+          "date": "2026-12-25",
+          "dateLabel": "2026-12-25 编辑",
+          "added": "2026-12-31",
+          "author": "婷婷爱成长",
+          "authorId": "9ecdccbd8343b8c9",
+          "source": "小红书",
+          "category": "销售与市场",
+          "title": "客户说以后会放量，今天就给量产价吗？",
+          "summary": "报价相差两成，先核对组装、测试、包装以及交期和账期。",
+          "url": "https://www.xiaohongshu.com/explore/6b2dc8bc0000000026013866",
+          "topics": [
+            "报价与采购",
+            "试点与复购"
+          ],
+          "companies": {}
+        }
+      ]
+    },
+    {
+      "id": "2779c5e09e86b4f1",
+      "name": "岑俊",
+      "count": 1,
+      "history": [
+        {
+          "id": "note-6b30b4bc000000000f02bdc0",
+          "date": "2026-12-27",
+          "dateLabel": "2026-12-27",
+          "added": "2026-12-31",
+          "author": "岑俊",
+          "authorId": "2779c5e09e86b4f1",
+          "source": "小红书",
+          "category": "工程与技术",
+          "title": "两只手交叉时，还能看清哪根手指在用力吗？",
+          "summary": "双手交叉遮挡时还能否准确追踪，演示没有给出测试结果。",
+          "url": "https://www.xiaohongshu.com/explore/6b30b4bc000000000f02bdc0",
+          "topics": [
+            "数据采集",
+            "感知与抓取"
+          ],
+          "companies": {
+            "原动力": "公开演示 · 采集设备"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2fbb175cc5dbcf9",
+      "name": "张子曦.",
+      "count": 1,
+      "history": [
+        {
+          "id": "note-6b35cf4c000000000901438c",
+          "date": "2026-12-31",
+          "dateLabel": "2026-12-31",
+          "added": "2026-12-31",
+          "author": "张子曦.",
+          "authorId": "b2fbb175cc5dbcf9",
+          "source": "小红书",
+          "category": "产品与交付",
+          "title": "水库管理员的一趟船，机器人能接手哪一步？",
+          "summary": "从出船到分装，取水只是水库管理员工作的一步。",
+          "url": "https://www.xiaohongshu.com/explore/6b35cf4c000000000901438c",
+          "topics": [
+            "作业流程",
+            "水下机器人"
+          ],
+          "companies": {}
+        }
+      ]
+    },
+    {
+      "id": "cdc42f2a51c73a9c",
+      "name": "张钰馨",
+      "count": 1,
+      "history": [
+        {
+          "id": "story-2026-12-31-9",
+          "date": "2026-12-30",
+          "dateLabel": "2026 年 12 月 30 日",
+          "added": "2026-12-31",
+          "author": "张钰馨",
+          "authorId": "cdc42f2a51c73a9c",
+          "source": "界面新闻 · 数采公司访谈",
+          "category": "公司文化",
+          "title": "验收标准改了，为什么到结账才知道？",
+          "summary": "数采公司创始人王臻在接受界面新闻采访时说，模型公司会根据训练效果调整验收标准。如果新要求传得慢，现场还在照旧录，团队可能直到结账才发现，前段时间录的大量数据都没通过验收。",
+          "url": "https://www.jiemian.com/article/15469245.html",
+          "topics": [
+            "数据采集",
+            "验收与结算"
+          ],
+          "companies": {}
+        }
+      ]
+    },
+    {
+      "id": "36d5c63bd5cf8373",
+      "name": "机器人品牌经理晚影",
+      "count": 1,
+      "history": [
+        {
+          "id": "note-6b353fc4000000000a03fea9",
+          "date": "2026-12-31",
+          "dateLabel": "2026-12-31",
+          "added": "2026-12-31",
+          "author": "机器人品牌经理晚影",
+          "authorId": "36d5c63bd5cf8373",
+          "source": "小红书",
+          "category": "销售与市场",
+          "title": "机器人进仓了，客户买单了吗？",
+          "summary": "多家供应商的机器人同时进仓试用。晚影担心，免费试点迟迟换不来复购，会先耗光现金。",
+          "url": "https://www.xiaohongshu.com/explore/6b353fc4000000000a03fea9",
+          "topics": [
+            "试点与复购",
+            "客户验收"
+          ],
+          "companies": {}
+        }
+      ]
+    },
+    {
+      "id": "1f80a6bc581ea3cb",
+      "name": "猫卡叽",
+      "count": 1,
+      "history": [
+        {
+          "id": "note-6b30c10c0000000015025614",
+          "date": "2026-12-28",
+          "dateLabel": "2026-12-28 编辑",
+          "added": "2026-12-31",
+          "author": "猫卡叽",
+          "authorId": "1f80a6bc581ea3cb",
+          "source": "小红书",
+          "category": "公司文化",
+          "title": "住宿日期连改三次，求职者等了七八天",
+          "summary": "住宿日期多次变动，求职者说自己有七八天没再投简历。",
+          "url": "https://www.xiaohongshu.com/explore/6b30c10c0000000015025614",
+          "topics": [
+            "招聘与入职",
+            "数据采集"
+          ],
+          "companies": {}
+        }
+      ]
+    },
+    {
+      "id": "ad0404cc92dc0b03",
+      "name": "界面新闻",
+      "count": 1,
+      "history": [
+        {
+          "id": "note-6b3621d1000000000202e23f",
+          "date": "2026-12-31",
+          "dateLabel": "2026-12-31",
+          "added": "2026-12-31",
+          "author": "界面新闻",
+          "authorId": "ad0404cc92dc0b03",
+          "source": "小红书",
+          "category": "一线职场",
+          "title": "录满 6 小时，为什么只算 5.4 小时工资？",
+          "summary": "受访采集员录了 6 小时，若九成通过质检，按 5.4 小时计薪。",
+          "url": "https://www.xiaohongshu.com/explore/6b3621d1000000000202e23f",
+          "topics": [
+            "数据采集",
+            "验收与结算"
+          ],
+          "companies": {}
+        }
+      ]
+    },
+    {
+      "id": "51a61d116115a90c",
+      "name": "羊肉味按摩师",
+      "count": 1,
+      "history": [
+        {
+          "id": "note-6b2e157c000000000901a1e9",
+          "date": "2026-12-25",
+          "dateLabel": "2026-12-25",
+          "added": "2026-12-31",
+          "author": "羊肉味按摩师",
+          "authorId": "51a61d116115a90c",
+          "source": "小红书",
+          "category": "工程与技术",
+          "title": "机械臂学会了放纸巾，还是记住了盒子的位置？",
+          "summary": "只移动盒子，机械臂就卡住了。把盒子推回去，动作随即恢复。",
+          "url": "https://www.xiaohongshu.com/explore/6b2e157c000000000901a1e9",
+          "topics": [
+            "模型泛化",
+            "感知与抓取"
+          ],
+          "companies": {}
+        }
+      ]
+    },
+    {
+      "id": "a0cc5d145438c707",
+      "name": "许海燕",
+      "count": 1,
+      "history": [
+        {
+          "id": "note-6b32270b000000000d006d42",
+          "date": "2026-12-28",
+          "dateLabel": "2026-12-28",
+          "added": "2026-12-31",
+          "author": "许海燕",
+          "authorId": "a0cc5d145438c707",
+          "source": "小红书",
+          "category": "产品与交付",
+          "title": "家里看着乱，机器人怎么知道哪些东西别动？",
+          "summary": "收拾得整齐，可能反而让主人找不到常用的东西。",
+          "url": "https://www.xiaohongshu.com/explore/6b32270b000000000d006d42",
+          "topics": [
+            "家庭场景",
+            "作业流程"
+          ],
+          "companies": {}
+        }
+      ]
+    }
+  ]
+}

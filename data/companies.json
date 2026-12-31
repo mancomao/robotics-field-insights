@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "dimension": "companies",
+  "entries": [
+    {
+      "id": "ee9fd5c9894d1ae2",
+      "name": "Physical Intelligence",
+      "count": 2,
+      "history": [
+        {
+          "id": "story-2026-12-31-2",
+          "date": "2026-12-31",
+          "dateLabel": "2026.12.31 · 岗位查阅",
+          "added": "2026-12-31",
+          "author": "",
+          "authorId": "",
+          "source": "Physical Intelligence",
+          "category": "一线职场",
+          "title": "停机后，先找谁来复现问题？",
+          "summary": "机器人停了，谁去现场找原因？这家公司把工作拆给两个岗位。现场工程师接工单、复现故障，分清是硬件、软件还是操作出了问题。部署软件工程师负责让人能远程接手，把操作延迟降下来。",
+          "url": "https://jobs.ashbyhq.com/physicalintelligence/567d620f-7600-4e35-9edd-f41ed4db45ce",
+          "topics": [
+            "真机排障",
+            "岗位变化"
+          ],
+          "companies": {
+            "Physical Intelligence": "岗位说明 · 现场与部署工程"
+          }
+        },
+        {
+          "id": "story-2026-12-31-1",
+          "date": "2026-02-24",
+          "dateLabel": "2026.02.24 · 案例回看",
+          "added": "2026-12-31",
+          "author": "",
+          "authorId": "",
+          "source": "Weave × Physical Intelligence",
+          "category": "产品与交付",
+          "title": "叠完一筐衣服，要人帮几次？",
+          "summary": "洗衣店用自家数据训练叠衣机器人后，每筐衣服需要人接手的次数少了一半。店方没说每次花多久。假如原来接手 8 次、每次半分钟，现在接手 4 次、每次一分钟，员工还是要忙 4 分钟。",
+          "url": "https://www.pi.website/blog/partner",
+          "topics": [
+            "人工接管",
+            "作业流程"
+          ],
+          "companies": {
+            "Weave": "客户案例 · 洗衣店",
+            "Physical Intelligence": "技术合作 · 叠衣任务"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ec61ab3907a24acd",
+      "name": "Persim Labs",
+      "count": 1,
+      "history": [
+        {
+          "id": "story-2026-12-31-6",
+          "date": "2026-12-29",
+          "dateLabel": "2026.12.29 · 预印本",
+          "added": "2026-12-31",
+          "author": "Hanjiang Hu 等",
+          "authorId": "08f2fcd0bd5e9a16",
+          "source": "RS2R · Persim Labs",
+          "category": "工程与技术",
+          "title": "一个选段零错音，换台琴还要练几遍？",
+          "summary": "机器人在一段钢琴曲里弹错 93 次。研究团队让它用每次真机弹奏的偏差去修正模拟器，再回到琴上试。五轮后，这段曲子零错音。换一台琴还要练多久，这次实验没回答。",
+          "url": "https://arxiv.org/abs/2612.46234",
+          "topics": [
+            "仿真与真机",
+            "模型泛化"
+          ],
+          "companies": {
+            "Persim Labs": "研究署名 · RS2R"
+          }
+        }
+      ]
+    },
+    {
+      "id": "775e432bb7ff3e08",
+      "name": "Weave",
+      "count": 1,
+      "history": [
+        {
+          "id": "story-2026-12-31-1",
+          "date": "2026-02-24",
+          "dateLabel": "2026.02.24 · 案例回看",
+          "added": "2026-12-31",
+          "author": "",
+          "authorId": "",
+          "source": "Weave × Physical Intelligence",
+          "category": "产品与交付",
+          "title": "叠完一筐衣服，要人帮几次？",
+          "summary": "洗衣店用自家数据训练叠衣机器人后，每筐衣服需要人接手的次数少了一半。店方没说每次花多久。假如原来接手 8 次、每次半分钟，现在接手 4 次、每次一分钟，员工还是要忙 4 分钟。",
+          "url": "https://www.pi.website/blog/partner",
+          "topics": [
+            "人工接管",
+            "作业流程"
+          ],
+          "companies": {
+            "Weave": "客户案例 · 洗衣店",
+            "Physical Intelligence": "技术合作 · 叠衣任务"
+          }
+        }
+      ]
+    },
+    {
+      "id": "30081094f2a8c83d",
+      "name": "优必选",
+      "count": 1,
+      "history": [
+        {
+          "id": "story-2026-12-31-3",
+          "date": "2026-12-27",
+          "dateLabel": "2026.12.27 · 公开报道",
+          "added": "2026-12-31",
+          "author": "",
+          "authorId": "",
+          "source": "优必选",
+          "category": "销售与市场",
+          "title": "累计下线突破 5,000 台，客户用了多久？",
+          "summary": "优必选公布的 5,000 台，数的是累计走下生产线的工业人形机器人。客户验收了多少台？又有多少台每天都在上班？这次披露没给出这两个数。",
+          "url": "https://www.cnstock.com/commonDetail/848052",
+          "topics": [
+            "客户验收",
+            "试点与复购"
+          ],
+          "companies": {
+            "优必选": "生产披露 · 累计下线量"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cd7e11431846f38d",
+      "name": "原动力",
+      "count": 1,
+      "history": [
+        {
+          "id": "note-6b30b4bc000000000f02bdc0",
+          "date": "2026-12-27",
+          "dateLabel": "2026-12-27",
+          "added": "2026-12-31",
+          "author": "岑俊",
+          "authorId": "2779c5e09e86b4f1",
+          "source": "小红书",
+          "category": "工程与技术",
+          "title": "两只手交叉时，还能看清哪根手指在用力吗？",
+          "summary": "双手交叉遮挡时还能否准确追踪，演示没有给出测试结果。",
+          "url": "https://www.xiaohongshu.com/explore/6b30b4bc000000000f02bdc0",
+          "topics": [
+            "数据采集",
+            "感知与抓取"
+          ],
+          "companies": {
+            "原动力": "公开演示 · 采集设备"
+          }
+        }
+      ]
+    },
+    {
+      "id": "35826112ed957325",
+      "name": "宇树科技",
+      "count": 1,
+      "history": [
+        {
+          "id": "note-6b34a50f000000001b02bf4e",
+          "date": "2026-12-30",
+          "dateLabel": "2026-12-30",
+          "added": "2026-12-31",
+          "author": "专业机器人二开",
+          "authorId": "d785eeb7448346b7",
+          "source": "小红书",
+          "category": "工程与技术",
+          "title": "机器狗走姿怪，调了一轮训练参数，问题却在关节编号",
+          "summary": "走姿异常的原因在关节排序。训练程序和真机接口用的顺序不同。",
+          "url": "https://www.xiaohongshu.com/explore/6b34a50f000000001b02bf4e",
+          "topics": [
+            "真机排障",
+            "二次开发"
+          ],
+          "companies": {
+            "宇树科技": "产品使用 · Go2 调试"
+          }
+        }
+      ]
+    }
+  ]
+}
