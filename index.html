@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>机器人一线观察 · Robotics Field Insights</title>
+<meta name="description" content="从现场案例、原始论文与客户交付看机器人如何走进真实工位。每三天追踪，按期归档。">
+<style>
+*{box-sizing:border-box}
+:root{--blue:#264fa7;--ink:#142745;--sub:#4a5d78;--line:#cedaee;--wash:#edf3ff}
+body{margin:0;background:#f3f6fc;color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(1040px,93%);margin:26px auto 60px;border-top:4px solid var(--blue)}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#a14522}
+.bar,nav,.name,.meta,.row,footer,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+.bar,.row,footer,.meta{justify-content:space-between}
+.bar{padding:19px 0;border-bottom:1px solid var(--line)}
+.name{gap:12px;line-height:1.4;font-size:22px;font-weight:700;letter-spacing:.06em}
+.name small{display:block;color:var(--blue);font:600 10px/1.5 system-ui;letter-spacing:.15em}
+nav{font-size:14px}nav a{text-decoration:none}
+input,select,button{font:inherit;color:inherit;accent-color:var(--blue)}
+button,select{background:white;cursor:pointer;border:1px solid var(--line);padding:6px 13px;border-radius:7px;font-size:14px}
+header{padding:34px 4% 28px}
+.meta,small,footer,.refs{color:var(--sub);font-size:14px}
+.label{color:var(--blue);font-weight:700;font-size:14px;letter-spacing:.04em}
+h1,h2,h3{line-height:1.4;margin:12px 0;font-family:"Songti SC",STSong,serif}
+h1{font-size:clamp(30px,4vw,46px)}h2{font-size:clamp(23px,3vw,30px)}h3{font-size:22px}
+p{margin:10px 0}header p{max-width:49em;font-size:17px;color:#394e6e}
+.controls{gap:8px;padding:0 4% 24px}button.active,button:hover{color:#fff;background:var(--blue);border-color:var(--blue)}
+article{background:white;padding:32px 5%;border-bottom:1px solid var(--line);scroll-margin-top:10px}
+article:first-of-type{border-top:1px solid var(--line)}
+article p{max-width:51em}strong{color:var(--blue);margin-right:12px;font-size:15px}
+.refs{margin-top:18px}.refs a{display:inline-block;margin-right:20px}
+.demo{background:var(--wash);margin-top:24px;padding:20px 4% 24px;border-radius:10px}
+.demo h3{margin:0}.demo p{font-size:15px}.demo small{display:block}
+input[type=range]{width:100%;margin:12px 0 18px;cursor:pointer}
+output{font-weight:700;color:var(--blue)}
+.bars{display:grid;grid-template-columns:auto 1fr 5.5em;gap:7px 12px;align-items:center;font-size:14px}
+.bars i{display:block;background:#91abda;height:13px;border-radius:0 3px 3px 0}.bars i:last-of-type{background:var(--blue)}
+.demo .result{font-size:18px;color:var(--blue);font-weight:700;margin:14px 0 2px}
+footer{padding:24px 4%}footer p{max-width:48em}
+[hidden]{display:none!important}
+@media(max-width:620px){main{margin-top:12px}.bar{padding:14px 2%}.name{font-size:20px}header,article{padding:20px 4%}header p,body{font-size:15px}.meta{gap:4px 10px}nav{gap:10px}select,button{font-size:13px;padding:5px 9px}.controls{padding-bottom:18px}.demo{padding:16px 5%}.refs a{margin:4px 14px 0 0}.row{gap:4px}.bars{gap:6px}.name small{font-size:9px}}
+@media print{nav,.controls,select,input{display:none}article{break-inside:avoid}body{background:white}}
+</style></head>
+<body><main id="top">
+<div class="bar">
+<div class="name"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+<rect width="44" height="44" rx="11" fill="#264fa7"/><g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 34h16M15 33l-3-12 11-10 8 6m-5 6 3-6 6 1 1 6"/><circle cx="12" cy="21" r="3.6" fill="#264fa7"/><circle cx="23" cy="11" r="2.4" fill="#264fa7"/></g><path d="M27 28h9v7h-9z" fill="#ffbe70"/></svg>
+<div>机器人一线观察<small>ROBOTICS FIELD INSIGHTS</small></div></div>
+<nav><a href="https://allrankvision.github.io/robotics-research-digest/">全球机器人研究简报 ↗</a><select aria-label="往期观察" id="archive"><option value="issue-2026-12-31">第 01 期 · 2026-12-31</option></select></nav></div>
+<section id="issue-2026-12-31">
+<header><div class="label">第 01 期　 /　 2026-12-31　 ·　 8 篇观察</div>
+<h1>机器人少求助一半，能省多少工时？</h1><p>洗衣店的机器人学会了少求人帮忙。剩下的麻烦如果更费时，员工能省下的时间就会缩水。创刊号从一筐衣服出发，跟着一次故障走到工程师的工单，再看工厂和实验室怎样衡量进步。</p></header>
+<div class="controls" role="group" aria-label="按栏目筛选"><button data-filter="" class="active" aria-pressed="true">全部</button><button data-filter="一线视角" class="" aria-pressed="false">一线视角</button><button data-filter="真机工程" class="" aria-pressed="false">真机工程</button><button data-filter="商业交付" class="" aria-pressed="false">商业交付</button><button data-filter="研究与开源" class="" aria-pressed="false">研究与开源</button><button data-filter="研究者作品" class="" aria-pressed="false">研究者作品</button></div>
+<article data-section="一线视角">
+<div class="meta"><span class="label">01　一线视角　·　Weave × Physical Intelligence</span><span>2026.02.24 · 案例回看</span></div>
+<h2>叠完一筐衣服，要人帮几次？</h2><p>Weave 在 Physical Intelligence 官网披露了一组对照。两组 π0.6 都做了叠衣任务微调，其中一组在预训练时还用过 Weave 的数据。后者每整批衣物的人工接管次数减少了 50%，连续抓空的组数减少了 42%。连续至少两次没抓住才记作一组。</p>
+<p><strong>解读</strong>一件缠住的长袖可能比几次普通抓空更费时。合作方报告了接管次数的变化。要算出省了多少人力，还得知道接管总时长和最后通过质检的件数。</p>
+<p><strong>下一步看什么</strong>按门店和衣物类型分组，记录每百件合格品的接管分钟数、返工率和等待时间。把员工实际操作与机器人排队等待分开计时。</p><div class="demo">
+<h3>试算一下，剩下的接管有多难？</h3>
+<p>假设两批各有 40 件合格品。原先接管 8 次，每次 30 秒。现在只接管 4 次，拖动滑块调整每次耗时。</p>
+<label><span class="row">现在平均每次耗时 <output>45 秒</output></span><input type="range" min="15" max="120" step="3" value="45" aria-label="调整接管秒数"></label>
+<div class="bars"><span>原先</span><i style="width:100%"></i><span>10 分钟</span><span>现在</span><i style="width:75%"></i><span class="minutes">7.5 分钟</span></div>
+<p class="result" aria-live="polite">每百件合格品的接管工时减少 25%</p>
+<small>每百件接管分钟数 = 次数 × 平均秒数 ÷ 60 ÷ 合格件数 × 100。每次达到 60 秒时，工时便持平。以上为假设数据，仅计算人工接管时间。</small>
+</div>
+
+<div class="refs"><a href="https://www.pi.website/blog/partner">Weave 署名案例 ↗</a></div></article><article data-section="真机工程">
+<div class="meta"><span class="label">02　真机工程　·　Physical Intelligence</span><span>2026.12.31 · 岗位查阅</span></div>
+<h2>停机后，先找谁来复现问题？</h2><p>Physical Intelligence 的现场工程岗位写明了接收问题、采集诊断数据、复现故障和判断软硬件原因等职责。部署软件岗位则涉及系统保护、遥操作界面和延迟优化。</p>
+<p><strong>解读</strong>两份岗位说明给出了拆分停机时间的方法。现场工程师要查出设备为什么停下，软件工程师可以缩短操作员接手后的响应时间。招聘页能说明分工，无法据此判断实际团队人数或招聘增幅。</p>
+<p><strong>下一步看什么</strong>在同一张工单记录报警、接单、首次有效操作和恢复生产四个时间点。分别计算各段耗时的中位数和第 95 百分位，找出长时间停机发生在哪一段。</p>
+<div class="refs"><a href="https://jobs.ashbyhq.com/physicalintelligence/567d620f-7600-4e35-9edd-f41ed4db45ce">现场工程岗位 ↗</a><a href="https://jobs.ashbyhq.com/physicalintelligence/1e8a741a-d415-4c34-9ac8-eda4c5393e41">部署软件岗位 ↗</a></div></article><article data-section="商业交付">
+<div class="meta"><span class="label">03　商业交付　·　优必选</span><span>2026.12.27 · 公开报道</span></div>
+<h2>累计下线突破 5,000 台，客户用了多久？</h2><p>上海证券报·中国证券网等媒体报道，优必选工业人形机器人累计下线突破 5,000 台。这个数字统计生产端的累计进度。同一场下线活动被多家媒体报道，也只能计作一次事件。</p>
+<p><strong>解读</strong>要判断交付质量，需要把同一批设备的出厂、到货、客户验收和持续运行记录连起来。仅凭下线数，算不出当年销量、验收率或单班在岗率。</p>
+<p><strong>下一步看什么</strong>跟踪同一客户、同一型号的后续订单。若披露部署数量，先核对是否包含试用机、替换机和备用机，再比较每百小时停机次数。</p>
+<div class="refs"><a href="https://www.cnstock.com/commonDetail/848052">上海证券报·中国证券网 ↗</a><a href="https://finance.sina.com.cn/tech/shenji/2026-12-27/doc-inkfpstm5413653.shtml">新浪科技 ↗</a></div></article><article data-section="研究与开源">
+<div class="meta"><span class="label">04　研究与开源　·　Gamma-Zero</span><span>2026.12.28 · 论文首版</span></div>
+<h2>边走边拿，先预测手会碰到哪里</h2><p>Gamma-Zero 先预测第一视角画面与交互轨迹，再生成全身动作，由控制器执行。作者报告使用超过 1.1 万小时的第一视角操作示范，各段示范的动作标注程度不同。项目仓库提供推理代码、模型和基准结果入口。</p>
+<p><strong>解读</strong>拿同一个杯子，可以侧身靠近，也可以多走半步。把手与物体的交互位置单独表示，让我们能分别检查目标判断和落脚位置。示范总时长不能直接换算成人形机器人真机训练时长。</p>
+<p><strong>下一步看什么</strong>固定杯子与起点做基准，再分别改变杯柄朝向、机器人起点和两者组合。把找错目标、碰倒杯子和抓空分开计数。</p>
+<div class="refs"><a href="https://arxiv.org/abs/2612.44265">论文与版本 ↗</a><a href="https://github.com/Gamma-Robot/Gamma-Zero">项目仓库 ↗</a></div></article><article data-section="研究与开源">
+<div class="meta"><span class="label">05　研究与开源　·　CoRA-VTLA</span><span>2026.11.18 · 论文回看</span></div>
+<h2>触觉读数相似，应该继续推还是退回来？</h2><p>CoRA-VTLA 将之前的动作和接触变化一起建模。论文报告，在三项 MuJoCo 仿真任务中，使用相同传感器输入时，直接融合触觉的平均成功率为 50%，新方法为 73.33%。另外三项真机任务的平均成功率为 66.7%。</p>
+<p><strong>解读</strong>单次接触读数可能对应刚刚碰到，也可能对应连续推进受阻。动作历史能帮助区分这两种情况。两组实验的任务不同，直接用仿真均值减去真机均值，无法测出迁移损失。</p>
+<p><strong>下一步看什么</strong>保持当前画面和接触读数相近，构造刚接触与连续受阻两种历史。比较保留和移除历史后，错误推进与自主解卡分别发生多少次。</p>
+<div class="refs"><a href="https://arxiv.org/abs/2611.23963v1">论文首版与实验口径 ↗</a></div></article><article data-section="研究与开源">
+<div class="meta"><span class="label">06　研究与开源　·　RS2R · Persim Labs</span><span>2026.12.29 · 预印本</span></div>
+<h2>一个选段零错音，换台琴还要练几遍？</h2><p>Hanjiang Hu 等人的 RS2R 用真机轨迹反复校准模拟器，再在仿真中学习动作修正。团队报告，机器人演奏《致爱丽丝》的一个选段时，经过五轮迭代，错音数从 93 降到零。</p>
+<p><strong>解读</strong>这项结果说明同一任务可以通过多轮校准改善。对准备复制工位的团队而言，还需要测量换设备后的重新校准成本。一个选段的成绩回答不了这个问题。</p>
+<p><strong>下一步看什么</strong>先在原琴上复测，再用另一台琴直接测试。随后给各方案相同的真机时间，比较首次达标前需要的尝试次数和人工分钟数。</p>
+<div class="refs"><a href="https://arxiv.org/abs/2612.46234">RS2R 论文 ↗</a></div></article><article data-section="研究者作品">
+<div class="meta"><span class="label">07　研究者作品　·　Yifu Yuan</span><span>2025–2026 · 论文对读</span></div>
+<h2>从指出一个位置，到每一步都能找回目标</h2><p>Yifu Yuan 第一署名的 Embodied-R1 以指点作为不同机器人可共享的中间表示。其参与的 RoboPIN 进一步讨论多步推理中，怎样让模型持续对应到图像里的具体对象和空间位置。</p>
+<p><strong>解读</strong>读这两篇论文，可以把一次抓错物体拆成两个问题。最开始有没有指对？换个视角后，模型还能不能指回同一个物体？只看最后一次抓取结果，很难定位是在哪一步出了错。</p>
+<p><strong>下一步看什么</strong>给同一场景放两个外观相近的杯子，改变相机视角。分别测首次定位准确率、跨视角保持率和最终抓取成功率。</p>
+<div class="refs"><a href="https://arxiv.org/abs/2508.13998">Embodied-R1 ↗</a><a href="https://arxiv.org/abs/2606.15753">RoboPIN ↗</a></div></article><article data-section="研究者作品">
+<div class="meta"><span class="label">08　研究者作品　·　Luyang Zhao</span><span>2026 · 期刊论文</span></div>
+<h2>有限的安装空间，能换来多大行程？</h2><p>Linquan Song 等人设计了一种受啄木鸟舌骨结构启发的气动肌肉，用不同的折纸构型调节运动表现。论文贡献说明列出合作者 Luyang Zhao 参与研究指导和文稿审阅。</p>
+<p><strong>解读</strong>把这样的执行器装到机械手上，设计者要同时权衡安装长度、负载和有效行程。只比较空载变形幅度，可能高估它带着工具工作时的可用范围。</p>
+<p><strong>下一步看什么</strong>把安装空间和供气压力固定，在多档负载下测量行程和回位时间，再比较重复循环后的变化。</p>
+<div class="refs"><a href="https://www.sciencedirect.com/science/article/pii/S1385894726106706">Chemical Engineering Journal · 论文及作者分工 ↗</a></div></article></section>
+<footer><p>每三天追踪，有可核实的进展时刊发。原始资料见各篇文末，分析与建议实验由本刊撰写。论文数据沿用作者报告，本刊未独立复现。</p><a href="#top">回到顶部 ↑</a><a href="https://github.com/allrankvision/robotics-field-insights">GitHub ↗</a></footer>
+</main>
+<script>
+const archive=document.querySelector('#archive'), issues=[...document.querySelectorAll('section')];
+function show(){
+ const selected=issues.find(i=>i.id===location.hash.slice(1))||issues.find(i=>i.id===archive.value)||issues[0];
+ archive.value=selected.id;
+ issues.forEach(i=>i.hidden=i!==selected);
+}
+archive.onchange=()=>{location.hash=archive.value;window.scrollTo(0,0)};
+window.addEventListener('hashchange',()=>{show();if(location.hash!=='#top')window.scrollTo(0,0)});
+show();
+for(const issue of issues){
+ const articles=[...issue.querySelectorAll('article')];
+ const buttons=issue.querySelectorAll('button');
+ for(const b of buttons)b.onclick=()=>{
+  for(const x of buttons){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))}
+  articles.forEach(a=>a.hidden=b.dataset.filter!==''&&a.dataset.section!==b.dataset.filter)
+ };
+}
+for(const box of document.querySelectorAll('.demo')){
+ const slider=box.querySelector('input'), bars=box.querySelectorAll('i');
+ slider.oninput=()=>{
+  const sec=Number(slider.value), after=sec/6, diff=(60-sec)/60*100;
+  box.querySelector('output').textContent=sec+' 秒';
+  bars[0].style.width=1000/Math.max(10,after)+'%';
+  bars[1].style.width=100*after/Math.max(10,after)+'%';
+  box.querySelector('.minutes').textContent=Number(after.toFixed(2))+' 分钟';
+  box.querySelector('.result').textContent='每百件合格品的接管工时'+(diff===0?'持平':(diff>0?'减少 ':'增加 ')+Number(Math.abs(diff).toFixed(1))+'%');
+ };slider.oninput();
+}
+</script></body></html>
