@@ -1,260 +1,81 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<title>机器人一线观察 · Robotics Field Insights</title>
-<meta name="description" content="从现场案例、原始论文与客户交付看机器人如何走进真实工位。每三天追踪，按期归档。">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="description" content="机器人在现场遇到的问题、处理办法和原始记录。">
+<title>机器人一线观察</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#152641;--text:#435573;--sub:#62738e;--blue:#215ed7;--line:#e1e8f4;--wash:#edf3ff;--paper:white;--radius:16px}
-html{scroll-padding-top:18px}
-body{margin:0;background:#f3f6fc;color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
-main,.bar{width:min(1180px,92%);margin:auto}
-a{color:var(--blue);text-decoration:none}
-a:hover,button:hover{color:#104bb6}a:hover{text-decoration:underline;text-underline-offset:4px}
-button,select,input{color:inherit;font:inherit;accent-color:var(--blue)}
-button,select,summary{cursor:pointer}button{border:0;background:none;padding:0}
-button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #73a7ff;outline-offset:2px}
-h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.45;text-wrap:pretty}
-h2{font-size:21px}h3{font-size:18px}
+:root{--ink:#15263d;--blue:#2059c7;--muted:#61728b;--border:#dfe6f0}
+body{margin:0;color:var(--ink);background:#f3f6fc;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header,.tools,.by,.tail,footer,nav,.brand,.date,.picker{display:flex;align-items:center;gap:14px}
+header,.tools,footer{justify-content:space-between}
+main{width:min(914px,94%);margin:auto}
+header{padding:28px 4px 21px}
+a,button{color:var(--blue);text-decoration:none;cursor:pointer}
+a:hover,button:hover{text-decoration:underline;text-underline-offset:4px}
+nav,footer,.tail,small,.by,.tools{font-size:14px;color:var(--muted)}
+.brand{font-size:23px;font-weight:710;line-height:1.35;color:var(--ink);letter-spacing:.03em;gap:10px}
+.brand svg{width:38px;flex:none}.brand:hover{text-decoration:none}
+nav a,footer a{color:#4c607f}
+main>section{border-radius:16px;background:white;border:1px solid var(--border);padding:0 36px;box-shadow:0 4px 20px #26447c04}
+.tools{gap:12px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--border)}
+button,input,select{font:inherit;border:none;background:transparent;min-width:0}
+select,input{color:var(--ink);outline-offset:3px}
+button{padding:0}
+select{max-width:165px;cursor:pointer}
+.picker{gap:8px;min-width:0}.picker svg,label svg{width:18px;flex:none;color:var(--muted)}
+label{display:flex;align-items:center;gap:8px;background:#f3f6fb;padding:6px 12px;border-radius:8px}
+input{width:185px;outline:none}label:focus-within{box-shadow:0 0 0 2px var(--blue)}
+.date{align-items:baseline;gap:8px;line-height:1.4;color:var(--blue);font-weight:650;margin:0;font-size:16px;padding:19px 0 0}
+.date small{color:var(--muted);font-weight:400;font-size:13px}
+.group+.group{border-top:1px solid var(--border)}
+article{position:relative;padding:17px 0 19px 50px;scroll-margin-top:16px}
+article+article{border-top:1px solid #eef1f7}
+.by{gap:5px 10px;flex-wrap:wrap;line-height:1.6}
+.by strong,.by strong a{color:var(--ink);font-size:16px;font-weight:650}
+.by small{font-size:13px}
+.avatar{position:absolute;left:0;top:20px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:16px;font-weight:650;background:#e8efff;color:#2459bc}
+.t1{background:#def4ef;color:#126958}.t2{background:#ffefdd;color:#985114}.t3{background:#f1eaff;color:#6b43ab}.t4{background:#ffebee;color:#a13353}
+p{margin:7px 0 0;font-size:16.5px;line-height:1.85}
+.extra{font-size:15px;line-height:1.75;margin:11px 0 3px;border-left:3px solid #c8dafa;padding-left:13px;color:#425878}
+.extra b{font-size:13px;color:#28579d;margin-right:9px}
+.tail{gap:16px;margin-top:5px;font-size:13px;flex-wrap:wrap}
+.tail a+span,.tail a.secondary{color:var(--muted)}
+details{font-size:14px;color:#4c607f}summary{cursor:pointer;color:var(--blue)}
+details p{font-size:15px}
+footer{flex-wrap:wrap;gap:8px 15px;padding:18px 4px 34px;font-size:13px}
+#empty{text-align:center;color:var(--muted);padding:44px 0}
 [hidden]{display:none!important}
-.mast{background:white;border-bottom:1px solid var(--line)}
-.bar,.brand,.tabs,.row,.controls,.meta,.refs,.person,.actions,.side-title,.heading,footer,.period,.dots,.search,.tag,.heading>div{display:flex;align-items:center;gap:12px}
-.bar,.row,.side-title,.heading,footer{justify-content:space-between}
-.bar{min-height:78px;gap:20px}
-.brand{gap:11px;font-weight:720;font-size:21px;letter-spacing:.03em;line-height:1.34;color:var(--ink);white-space:nowrap}
-.brand:hover{text-decoration:none}.brand small{display:block;color:var(--blue);font:650 9px/1.6 system-ui;letter-spacing:.16em}
-.brand svg{width:43px;height:43px}
-.tabs{align-self:stretch;gap:clamp(18px,2.6vw,40px);font-size:15px}
-.tabs a{display:grid;align-content:center;height:100%;white-space:nowrap;text-decoration:none;color:var(--text);border-block:3px solid transparent}
-.tabs .active,.tabs a:hover{color:var(--blue)}.tabs .active{font-weight:650;border-bottom-color:var(--blue)}
-select,.search,input[type=search]{min-width:0;max-width:100%;font-size:14px;border:1px solid #d8e2f1;background:white;padding:8px 12px;border-radius:9px}
-.period{position:relative;gap:8px}.period select{appearance:none;font-weight:530;line-height:22px;padding:8px 33px 8px 39px}
-.period svg,.search svg{width:18px;flex:none;color:var(--sub)}.period svg{position:absolute;pointer-events:none;left:12px}.period:after{content:'';width:6px;height:6px;border:solid var(--sub);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);position:absolute;right:15px;top:15px;pointer-events:none}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(102deg,#edf4ff 10%,#e7f0ff 54%,#dceaff);border:1px solid #d6e4fc;border-radius:19px;margin:26px auto 28px;padding:32px 3.5%}
-.arm{position:absolute;right:0;top:0;width:43%;height:100%;z-index:-1;overflow:visible}
-.lead{max-width:61%}.overline{font-size:13px;font-weight:550;color:#536e96;letter-spacing:.025em;gap:13px;display:flex;align-items:center;flex-wrap:wrap}
-.flag{color:var(--blue);font-weight:680;display:inline-flex;align-items:center;gap:7px}.flag:before{content:"";display:block;width:8px;height:8px;background:#2a68eb;border-radius:50%;box-shadow:0 0 0 4px #d7e6ff;margin:0 4px}
-.overline span+span{border-left:1px solid #bdcfee;padding-left:13px;line-height:1.1}
-h1{font-size:clamp(27px,2.65vw,36px);font-weight:720;margin:14px 0 10px;letter-spacing:-.02em;text-wrap:balance}
-.hero p{color:#405777;line-height:1.85;font-size:16px;max-width:37em}
-.actions{margin-top:23px;gap:22px;flex-wrap:wrap}
-.primary{display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:14px;font-weight:600;background:var(--blue);color:white;border-radius:9px;padding:10px 19px;line-height:22px;box-shadow:0 3px 8px #2357be16}
-.primary:hover{background:#144fbc;color:white;text-decoration:none}.primary span{font:20px/1 system-ui}
-.dots{gap:0}.dots button{padding:14px 4px}.dots i{display:block;border-radius:6px;width:7px;height:7px;background:#afc5eb}.dots .active i,.dots button:hover i{background:var(--blue)}.dots .active i{width:22px}
-.columns{display:grid;grid-template-columns:minmax(0,2.08fr) minmax(318px,1fr);gap:24px;align-items:start}
-.panel,article,.side,.library,.voices{background:white;border:1px solid var(--line);border-radius:var(--radius)}
-.panel,.library,.voices{padding:24px 28px}.panel{padding-bottom:5px}.heading{margin-bottom:17px}
-.heading h2,.side-title h2{font-size:20px}.side-title h2{display:flex;gap:8px;align-items:center}
-.total{color:var(--sub);font-size:13px;font-weight:500}.heading>div,.side-title{gap:9px}
-.search{gap:8px;width:205px;padding:6px 11px;line-height:1.55}
-.search input[type=search]{width:100%;background:none;border:0;padding:0;outline:none}
-.search:focus-within{border-color:var(--blue)}
-input::placeholder{color:#7586a1}
-.controls{flex-wrap:wrap;gap:6px;padding:0 0 18px}
-.controls button{padding:5px 11px;font-size:13px;font-weight:500;color:#4f617d;border-radius:7px;background:#f3f6fb}
-.controls button.active,.controls button:hover{color:var(--blue);background:#e5efff}.controls button.active{font-weight:650}
-article{border-width:1px 0 0;border-radius:0;padding:21px 0;scroll-margin-top:8px}
-summary{position:relative;list-style:none}summary::-webkit-details-marker{display:none}
-article summary{padding:0 25px 0 60px}
-article summary:after{content:'';position:absolute;top:13px;right:5px;width:8px;height:8px;border:solid #8ba0c2;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
-article details[open] summary:after{transform:rotate(225deg)}
-article summary:hover h3{color:var(--blue)}
-.glyph{position:absolute;left:0;top:1px;border-radius:12px;width:45px;height:45px;display:grid;place-items:center;background:var(--light);color:var(--accent)}
-.glyph svg{width:25px;height:25px}
-[data-tone="0"]{--light:#e7efff;--accent:#235dd4}
-[data-tone="1"]{--light:#def6f3;--accent:#087c73}
-[data-tone="2"]{--light:#fff0dd;--accent:#ab5813}
-[data-tone="3"]{--light:#f0eaff;--accent:#7347c2}
-[data-tone="4"]{--light:#e3f3fc;--accent:#146b9e}
-[data-tone="5"]{--light:#ffe9e9;--accent:#b64153}
-.meta,.refs,footer,.refs a,.side-title a,small,.side-title button,.less{color:var(--sub);font-size:13px}
-.meta{flex-wrap:wrap;gap:4px 10px;line-height:1.65}.meta b{color:var(--accent);font-weight:600}
-.meta b+span:before{content:'·';margin-right:10px;color:#94a5bd}
-article h3{font-size:19px;font-weight:650;margin:5px 0}
-.excerpt{font-size:14px;line-height:1.8;color:#566782;display:block}
-details[open] .excerpt{display:none}
-.full{color:#314561;padding:4px 0 4px 60px;line-height:1.9;font-size:15px}
-.full p,.copy p,.follow,.note{margin:10px 0}
-.full b,.copy b,.follow b,.note b{font-weight:640;color:var(--blue);margin-right:10px}
-.note b{color:#99551e}
-.refs{gap:7px 16px;flex-wrap:wrap;margin-top:16px}
-.refs a,.side-title a,.side-title button,.less{color:var(--blue)}
-.side{padding:22px 23px;margin-bottom:18px}
-.side-title{margin-bottom:15px}.side-title a{white-space:nowrap}
-.bubble{color:var(--blue);width:22px;height:22px}
-.voice{border-top:1px solid var(--line);padding:17px 0}
-.side-title+.voice{border:0;padding-top:3px}.side .voice:last-child{padding-bottom:0}
-.person{gap:10px;font-size:14px;line-height:1.6;flex-wrap:wrap}
-.person strong,.person>div>a{color:var(--ink);font-weight:620}.person small{font-size:12px;display:block}
-.avatar{border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-size:16px;font-weight:650;flex:none;background:var(--light);color:var(--accent)}
-.voice p,.side p,.side details{color:var(--text);font-size:14px;line-height:1.8;margin-top:9px}
-.voice p a{color:inherit}.voice .refs{margin-top:7px}
-.source{margin-left:auto}.source a{font-size:12px;color:#b92f48}
-.side details+details{border-top:1px solid var(--line);padding-top:12px}
-.side summary{color:var(--ink);font-weight:550}.side summary:after{content:' ＋';color:var(--blue)}.side details[open] summary:after{content:' －'}
-.library,.voices{margin:24px 0}.library>p,.voices>p{color:var(--sub);font-size:14px;margin:8px 0 18px}
-.library input{width:100%;margin-bottom:18px}
-.library section{display:grid;grid-template-columns:24% 1fr;gap:0 20px;padding:16px 0;border-top:1px solid var(--line)}
-.refrow{grid-column:2;margin:5px 0}.refrow a{display:block;font-weight:600}.refrow p{font-size:14px;color:var(--text)}
-.copy,.demo{background:var(--wash);border-radius:12px;padding:18px 22px;margin-top:18px;font-size:15px}
-.copy .demo{background:white}.copy h3{margin-bottom:10px}
-.demo label{display:block}.demo output,.result,.change{color:var(--blue);font-weight:650}
-.demo output{float:right}input[type=range]{width:100%;cursor:pointer}
-.bars{display:grid;grid-template-columns:auto 1fr 5.5em;gap:5px 12px;align-items:center;font-size:14px;margin:10px 0}
-.bars i{background:#8eb1e9;height:11px;border-radius:3px}.bars i:last-of-type{background:var(--blue)}
-.demo small{display:block}.empty{padding:22px 0;color:var(--sub);text-align:center}
-footer{flex-wrap:wrap;gap:10px 18px;margin:20px auto 42px}footer p{max-width:60em}
-dialog{width:min(710px,94%);border:none;color:var(--ink);border-radius:18px;padding:0;max-height:88vh;overscroll-behavior:contain}
-dialog::backdrop{background:#0a214766;backdrop-filter:blur(3px)}
-body:has(dialog[open]){overflow:hidden}
-.modal-head{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);padding:15px 28px;z-index:1;color:var(--blue);font-weight:600}
-.modal-head button{font-size:25px;line-height:32px;width:32px;border-radius:50%;background:#f3f6fc}
-.modal-body{padding:20px 28px 30px}.modal-body h2{font-size:24px;margin:0 0 18px}
-.modal-body h3{color:var(--blue);font-size:16px;margin:17px 0 6px}
-.modal-body>p{font-size:15px;color:var(--text)}
-.related a{display:block;border-top:1px solid var(--line);padding:9px 0;font-size:15px}
-@media(max-width:1040px){
-.bar{gap:12px}.tabs{gap:17px;font-size:14px}.brand{font-size:19px}.brand svg{width:38px}
-.columns{gap:16px;grid-template-columns:minmax(0,1fr) 310px}
-.panel,.side,.library,.voices{padding:20px}.heading{flex-wrap:wrap}.controls button{padding:5px 9px}
-.arm{width:40%}.lead{max-width:64%}article summary,.full{padding-left:50px}.glyph{width:38px;height:38px}
+article:target{background:#f6f9ff}
+@media(max-width:680px){
+main{width:100%}header{padding:15px 15px;flex-wrap:wrap;gap:8px}.brand{font-size:19px;gap:8px}.brand svg{width:31px}nav{gap:12px;font-size:13px}
+main>section{border-radius:0;border-width:1px 0;padding:0 17px}.tools{padding:12px 0;gap:8px}
+.tools,label,select{font-size:13px}.picker{gap:4px}.picker svg{display:none}label{padding:5px 8px;max-width:54%;flex:1}input{width:100%;font-size:14px}
+.date{padding-top:17px;font-size:15px}article{padding:14px 0 17px}.avatar{width:30px;height:30px;top:14px;font-size:14px}
+.by{min-height:30px;padding-left:40px;gap:1px 8px}.by strong,.by strong a{font-size:15px}.by small{font-size:12px}
+p{font-size:16px;line-height:1.78;margin-top:8px}footer{padding:15px}
 }
-@media(max-width:880px){
-.bar{flex-wrap:wrap;padding-top:14px}.tabs{order:3;width:100%;height:46px;justify-content:space-between;gap:10px;overflow:auto}
-.columns{grid-template-columns:1fr}.arm{width:37%}.lead{max-width:67%}
-.hero{margin:18px 0;padding:24px}.hero p{font-size:15px}.side{margin:0 0 16px}
-}
-@media(max-width:640px){
-main,.bar{width:93%}.brand{font-size:17px;gap:7px}.brand small{font-size:7.5px}.brand svg{width:34px;height:34px}.period select{font-size:12px;padding:6px 23px 6px 9px;max-width:146px}.period svg{display:none}.period:after{right:10px;top:12px}
-.tabs{gap:12px;font-size:13px;height:40px}.bar{gap:8px}.hero{padding:20px;margin:14px 0 18px;border-radius:14px}
-.lead{max-width:100%}.hero p{font-size:14px;line-height:1.75}.overline{font-size:12px;gap:8px}.overline span+span{padding-left:8px}
-h1{font-size:clamp(21px,5.5vw,26px);margin:12px 0 9px;text-wrap:balance}
-.arm{width:48%;height:108px;top:auto;bottom:-1px;right:-2px;overflow:hidden}
-.actions{gap:5px;margin-top:15px;flex-direction:column;align-items:flex-start;min-height:74px;justify-content:center}
-.primary{font-size:13px;padding:8px 14px}.dots button{padding:10px 5px}.dots i{height:6px;width:6px}
-.panel,.side,.library,.voices{padding:17px}.heading{margin-bottom:12px;gap:12px}.heading h2,.side-title h2{font-size:18px}
-.search{width:46%;padding:6px 8px;gap:5px;font-size:13px}.search input[type=search]{font-size:13px}.search svg{width:15px}
-.controls{gap:5px;padding-bottom:12px}.controls button{font-size:12px;padding:5px 9px}
-article{padding:16px 0}article summary,.full{padding:0}.glyph{position:static;float:left;width:25px;height:25px;border-radius:6px;margin-right:7px}.glyph svg{width:17px;height:17px}
-.meta{font-size:12px;min-height:25px;padding-right:16px;gap:2px 6px}.meta b+span:before{margin-right:6px}
-article summary:after{top:6px}article h3{clear:both;margin-top:9px;font-size:17px}.excerpt{font-size:14px}
-.modal-head,.modal-body,.demo,.copy{padding:15px}.modal-body h2{font-size:20px}
-.library section{display:block}.refrow{margin-top:15px}.bars{font-size:12px;gap:5px}.voices .search{width:100%}
-}
-@media print{body{background:white}.tabs,.controls,.period,.actions,.search,footer,article summary:after,.arm,input,.excerpt,.less{display:none}.columns{display:block}.lead{max-width:none}article,.voice{break-inside:avoid}details::details-content{content-visibility:visible}}
-
-article h3{text-wrap:pretty}.meta b{white-space:nowrap} .voice .source a{font-weight:500}.more{cursor:pointer}.less-reset{color:var(--blue)}
-
-@media(max-width:640px){h1 wbr{display:block}h1:has(wbr){word-break:keep-all;overflow-wrap:anywhere}}
-
-.metric{display:block;border-top:1px solid var(--line);padding:14px 0}.side-title+.metric{border:0;padding-top:0}
-.metric:last-child{padding-bottom:2px}.metric strong{display:block;font:bold 28px/1.4 system-ui;letter-spacing:-.02em}
-.metric b{color:var(--ink);font-size:15px}.metric small{display:block;margin-top:5px}
-.metric:hover{text-decoration:none}.metric:hover b{color:var(--blue)}.metric strong:after{content:" ↗";float:right;font-size:17px;color:#8497b6}
-.side .related a{font-size:14px}.side .related a:first-child{border:0}
-.hero p{font-size:15px}
-</style></head><body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
-<symbol id="logo" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#215ed7"/><g fill="none" stroke="white" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 34h16m-11 0-1-13 11-10 8 7m-5 5 3-6 6 1 1 6"/><circle cx="12" cy="21" r="3.4" fill="#215ed7"/><circle cx="23" cy="11" r="2.6" fill="#215ed7"/></g><rect x="27" y="27" width="9" height="8" rx="1.5" fill="#ffbd63"/></symbol>
-<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></symbol>
-<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
-<symbol id="chat" viewBox="0 0 24 24"><path d="M20 14a3 3 0 0 1-3 3h-6l-6 4v-4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3zM7 9h8M7 13h5"/></symbol>
-<symbol id="icon0" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5V13"/></symbol>
-<symbol id="icon1" viewBox="0 0 24 24"><path d="M3 21h18M5 21V4l10-2v19m0-13 5 2v11M9 8h2m-2 4h2m-2 4h2"/></symbol>
-<symbol id="icon2" viewBox="0 0 24 24"><path d="M3 21h11M7 21 5 12l8-8 5 5m-3 4 2-4 4 1 1 4"/><circle cx="5" cy="12" r="2.6" fill="white"/><circle cx="13" cy="4" r="1.8" fill="white"/></symbol>
-<symbol id="icon3" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8m-6 3h1"/></symbol>
-<symbol id="icon4" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2q0-5 7-5t7 5v2M16 5a3 3 0 0 1 0 6m2 4q4 0 4 6"/></symbol>
-<symbol id="icon5" viewBox="0 0 24 24"><path d="m2 18 7-8 4 4 8-9m-6 0h6v6M3 22h18"/></symbol>
-</defs></svg>
-<style>svg.use{stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none;aspect-ratio:1;height:auto}</style>
-<div class="mast"><div class="bar"><a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 44 44"><use href="#logo"/></svg><span>机器人一线观察<small>ROBOTICS FIELD INSIGHTS</small></span></a><nav class="tabs"><a class="active" href="#top">行业观察</a><a data-target="list" href="#top">本期文章</a><a data-target="side" href="#top">阅读索引</a><a href="https://allrankvision.github.io/robotics-research-digest/">全球机器人研究简报 ↗</a></nav><label class="period"><svg class="use " aria-hidden="true" viewBox="0 0 24 24"><use href="#calendar"/></svg><select id="archive" aria-label="选择期次"><option value="issue-2026-12-31">第 001 期 · 12.31</option></select></label></div></div>
-<main id="top">
-<div class="edition" id="issue-2026-12-31">
-<div class="hero"><svg xmlns="http://www.w3.org/2000/svg" class="arm" viewBox="0 0 500 300" fill="none" aria-hidden="true">
-<defs>
- <pattern id="arm16231-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#98b5ee" stroke-width=".8" opacity=".55"/></pattern>
- <linearGradient id="arm16231-fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".32" stop-color="white"/></linearGradient>
- <linearGradient id="arm16231-white" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c4d9ff"/></linearGradient>
- <linearGradient id="arm16231-metal"><stop stop-color="#f4faff"/><stop offset=".5" stop-color="#dceaff"/><stop offset=".54" stop-color="#bdd5ff"/><stop offset=".85" stop-color="#8eb1f0"/><stop offset="1" stop-color="#b9d2ff"/></linearGradient>
- <linearGradient id="arm16231-blue" x2=".25" y2="1"><stop stop-color="#588cf7"/><stop offset="1" stop-color="#1d52c8"/></linearGradient>
- <mask id="arm16231-veil"><path fill="url(#arm16231-fade)" d="M0 0H500V300H0z"/></mask>
- <g id="arm16231-hub" stroke="#2354aa" stroke-width="1.5"><circle r="29" fill="url(#arm16231-white)"/><circle r="23" stroke-width="1" fill="#eaf3ff"/><circle r="17" fill="url(#arm16231-blue)"/><circle r="11" stroke="#8fb7ff" stroke-width="1"/><path stroke="white" stroke-width="2" d="M-4 6 2-6M1 6 7-6"/><path stroke-width="3" stroke-linecap="round" d="M0-25.5h.01M0 25.5h.01M-25.5 0h.01M25.5 0h.01"/></g>
- <g id="arm16231-cross" stroke="#6492dd"><path d="M-5 0H5M0-5V5"/></g>
-</defs>
-<g mask="url(#arm16231-veil)">
-<path fill="url(#arm16231-grid)" d="M-5-60H530V400H-5z"/>
-<g stroke="#749ce6" stroke-width=".85">
-<path stroke-dasharray="4 5" d="M35 69H470M38 239H470M148 14V285M349 12V280M56 144H457"/>
-<path d="M77 221A180 180 0 0 1 406 100M374 48a165 165 0 0 1 56 114" stroke-dasharray="3 4"/>
-<path d="M49 251 241 222 489 250M54 264 237 237 455 268M83 279 270 252 423 273M117 230 346 273M155 225 386 268M235 226 448 256" opacity=".42"/>
-<path d="M62 178h8v-8m-8 8v-8h8m356 26h8v8h-8zM219 184h6m-3-3v6"/>
-</g>
-<use href="#arm16231-cross" x="76" y="69"/><use href="#arm16231-cross" x="445" y="69"/><use href="#arm16231-cross" x="445" y="239"/><use href="#arm16231-cross" x="148" y="39"/>
-<path d="M431 124v40m-5-40h10m-10 40h10M90 87h36l16 15" stroke="#6e95de"/>
-<g fill="#5a84cc" font-family="monospace" font-size="9"><text x="90" y="81">TCP</text><text x="440" y="147">Z</text><text x="388" y="62">J-02</text></g>
-</g>
-<ellipse cx="320" cy="250" rx="109" ry="11" fill="#7daaff" opacity=".24"/><ellipse cx="138" cy="245" rx="74" ry="7" fill="#739ef1" opacity=".2"/>
-<g stroke="#1e51ac" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7">
-<!-- Mount and rotary table -->
-<path d="M286 238l35-13 91 6 1 15-36 13-91-8z" fill="#7ba6fa"/>
-<path d="M286 238l35-13 91 6-35 14z" fill="url(#arm16231-white)"/>
-<path d="M377 245v14m-88-13 85 8" stroke-width="1"/>
-<path d="M302 221v15c0 13 90 13 90 0v-15" fill="url(#arm16231-metal)"/>
-<ellipse cx="347" cy="221" rx="45" ry="10" fill="#f6fbff"/>
-<path d="M308 209v13c0 11 78 11 78 0v-13" fill="url(#arm16231-blue)"/>
-<path d="M309 214c5 9 71 10 77 0" stroke="#92bbff" stroke-width="1"/>
-<path d="M319 174 309 208q0 7 33 9t42-8l-8-36" fill="url(#arm16231-metal)"/>
-<path d="M319 199v9m6-7v9m6-7v8m41-10v8m5-10v8" stroke-width="1"/>
-<!-- harness -->
-<path d="M382 193C435 127 317 94 324 58S216 14 165 91" stroke-width="7"/>
-<path d="M382 193C435 127 317 94 324 58S216 14 165 91" stroke="#82aefa" stroke-width="3"/>
-<path d="M384 196C450 117 338 96 332 58Q328 24 288 24" stroke-width="2.5"/>
-<!-- Upper arm -->
-<path d="M323 190 267 75l38-24 24 9 57 101q15 39-24 43l-26-1z" fill="#89aff3"/>
-<path d="M315 69 371 165l-16 15-67-111z" fill="url(#arm16231-blue)"/>
-<path d="m276 90 34-26 59 97-50 30z" fill="url(#arm16231-white)"/>
-<path d="M297 99 311 89l31 56-16 7z" fill="#f7fbff" stroke-width="1"/>
-<path d="m305 103 19 35m-14-38 19 35" stroke="#6a95e4" stroke-width="2"/>
-<use href="#arm16231-hub" transform="translate(343 174) scale(1.16)"/>
-<path d="M379 154q13 17 1 37m-58-112 9-5m-3 14 8-5"/>
-<!-- Forearm -->
-<path d="m154 90 118-53q22-8 42 6 20 17 5 43l-13 10-140 32z" fill="url(#arm16231-metal)"/>
-<path d="m149 92 122-52 20-4-13 19-105 49z" fill="#fafcff"/>
-<path d="m151 111 18-20 107-47 17 51-113 28-24-1z" fill="url(#arm16231-white)"/>
-<path d="m187 93 64-27 6 15-67 21z" fill="url(#arm16231-blue)" stroke-width="1.1"/>
-<path d="m200 92 38-15m-48 35 71-21M181 85l6 23m-15-20 7 20" stroke-width="1"/>
-<path d="M311 44q17 13 8 35l-5 7m-8-47q16 12 14 26"/>
-<use href="#arm16231-hub" transform="translate(283 68) scale(1.11)"/>
-<!-- Wrist and gripper -->
-<path d="m133 113-1 23q11 9 35 1l2-22z" fill="url(#arm16231-metal)"/>
-<path d="M129 129v9q21 9 41 0v-9q-20 8-41 0z" fill="url(#arm16231-blue)"/>
-<path d="M137 141v8q13 5 25-1v-7" fill="#94baff"/>
-<path d="M133 96q3-9 25-10l16 5 3 25-16 12h-20z" fill="#90b9ff"/>
-<use href="#arm16231-hub" transform="translate(147 108) scale(.7)"/>
-<path d="M121 151l10-5h42l5 5-3 10h-52z" fill="url(#arm16231-white)"/>
-<path d="M126 161h12l-15 15v12h-7v-16zM171 161h-12l15 15v12h7v-16z" fill="#3266c5"/>
-<path d="M141 155h16" stroke-width="3"/>
-<path stroke-dasharray="2 4" d="M116 193v31m65-31v31" stroke="#749cea"/>
-<!-- Carton -->
-<g stroke="#b26724" stroke-width="1.35">
-<path d="m115 203 26-11 41 6-26 11z" fill="#ffe0a4"/>
-<path d="m115 203 41 6v37l-41-7z" fill="#ffbf64"/>
-<path d="m156 209 26-11v36l-26 12z" fill="#e99a41"/>
-<path d="m132 205 26-11 8 2-26 11v10l-8-1z" fill="#fff0c8" stroke-width=".8"/>
-<path d="m120 227 14 2v8l-14-2z" stroke="none" fill="#fff4d7"/><path d="M122 229v4m2-3v4m3-4v4m2-3v4m2-4v4" stroke-width="1"/>
-</g></g></svg>
-<div class="lead">
-<div class="overline"><span class="flag">本期聚焦</span><span>第 001 期　 2026.12.31</span></div>
-<h1>机器人少求助一半，<wbr>能省多少工时？</h1><p>洗衣店的机器人学会了少求人帮忙。剩下的麻烦如果更费时，员工能省下的时间就会缩水。创刊号从一筐衣服出发，跟着一次故障走到工程师的工单，再看工厂和实验室怎样衡量进步。</p><div class="actions"><a class="primary" href="#story-2026-12-31-1">阅读专题 <span>→</span></a></div></div></div>
-<div class="columns"><div class="panel" id="list-issue-2026-12-31"><div class="heading"><div><h2>本期观察</h2><span class="total" aria-live="polite">8 篇</span></div><label class="search"><svg class="use " aria-hidden="true" viewBox="0 0 24 24"><use href="#search"/></svg><input type="search" placeholder="搜索本期观察" aria-label="搜索本期观察"></label></div>
-<div class="controls" role="group" aria-label="按栏目筛选"><button data-filter="" class="active" aria-pressed="true">全部</button><button data-filter="一线视角" class="" aria-pressed="false">一线视角</button><button data-filter="真机工程" class="" aria-pressed="false">真机工程</button><button data-filter="商业交付" class="" aria-pressed="false">商业交付</button><button data-filter="研究与开源" class="" aria-pressed="false">研究与开源</button><button data-filter="研究者作品" class="" aria-pressed="false">研究者作品</button></div><article id="story-2026-12-31-1" data-section="一线视角" data-tone="0"><details><summary>
-<span class="glyph"><svg class="use " aria-hidden="true" viewBox="0 0 24 24"><use href="#icon0"/></svg></span>
-<div class="meta"><b>一线视角</b><span>Weave × Physical Intelligence</span></div>
-<h3>叠完一筐衣服，要人帮几次？</h3><p class="excerpt">Weave 披露，加入门店数据后，每批衣物的人工接管次数减少 50%。用每百件合格品的人工分钟数试算，看看还缺哪些数据。</p></summary>
-<div class="full"><small>2026.02.24 · 案例回看</small>
-<p>Weave 在 Physical Intelligence 官网披露了一组对照。两组 π0.6 都做了叠衣任务微调，其中一组在预训练时还用过 Weave 的数据。后者每整批衣物的人工接管次数减少了 50%，连续抓空的组数减少了 42%。连续至少两次没抓住才记作一组。</p><p><b>本刊解读</b>一件缠住的长袖可能比几次普通抓空更费时。合作方报告了接管次数的变化。要算出省了多少人力，还得知道接管总时长和最后通过质检的件数。</p>
-<p><b>下一步看什么</b>按门店和衣物类型分组，记录每百件合格品的接管分钟数、返工率和等待时间。把员工实际操作与机器人排队等待分开计时。</p><div class="demo">
+@media(max-width:430px){nav{gap:9px;font-size:12px}select{max-width:112px}#count{font-size:12px}.tools{gap:6px}}
+@media print{header nav,.tools,footer{display:none}article{break-inside:avoid}body{background:white}}
+details{margin:9px 0 0}.demo{background:#f3f6fc;padding:16px;border-radius:10px;margin:10px 0}.demo label,.demo .row{display:block;padding:0;margin-top:12px}
+.demo output{float:right}.demo input{width:100%;cursor:pointer}.demo h3{margin:0}
+.bars{display:grid;grid-template-columns:auto 1fr 6em;align-items:center;gap:5px 10px}.bars i{height:10px;background:#85afe2}.bars i:last-of-type{background:#215ed7}
+.demo .result,.demo output{color:#215ed7;font-weight:bold}.demo small{display:block}
+</style>
+</head><body id="top"><main>
+<header><a class="brand" href="#top"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#235ccb"/><path d="M8 34h16m-11 0-1-13 11-10 8 7m-5 5 3-6 6 1 1 6" stroke="white" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g stroke="white" fill="#235ccb" stroke-width="2.6"><circle cx="12" cy="21" r="3.7"/><circle cx="23" cy="11" r="2.8"/></g><rect x="27" y="27" width="9" height="8" rx="1.6" fill="#ffbd63"/></svg>机器人一线观察</a>
+<nav><a href="https://allrankvision.github.io/robotics-research-digest/">研究简报 ↗</a></nav></header>
+<section>
+<div class="tools">
+<div class="picker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg>
+<select aria-label="按收录日期筛选"><option value="">全部日期</option><option value="2026-12-31">2026-12-31 收录</option></select><span id="count" aria-live="polite"></span></div>
+<label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜索公司或关键词" aria-label="搜索全文"></label>
+</div>
+<div class="group"><h2 class="date">2026 年 12 月 31 日<small>收录</small></h2><article id="story-2026-12-31-1" data-added="2026-12-31" data-search="叠完一筐衣服，要人帮几次？ 一线视角">
+<div class="by"><span aria-hidden="true" class="avatar t4">W</span>
+<strong>Weave × Physical Intelligence</strong><small>2026.02.24 · 案例回看</small></div>
+<p>洗衣店用自家数据训练叠衣机器人后，每筐衣服需要人接手的次数少了一半。店方没说每次花多久。假如原来接手 8 次、每次半分钟，现在接手 4 次、每次一分钟，员工还是要忙 4 分钟。</p><details><summary>试算接管工时</summary><div class="demo">
 <h3>试算一下，剩下的接管有多难？</h3>
 <p>假设两批各有 40 件合格品。原先接管 8 次，每次 30 秒。现在只接管 4 次，拖动滑块调整每次耗时。</p>
 <label><span class="row">现在平均每次耗时 <output>45 秒</output></span><input type="range" min="15" max="120" step="3" value="45" aria-label="调整接管秒数"></label>
@@ -262,130 +83,76 @@ article h3{text-wrap:pretty}.meta b{white-space:nowrap} .voice .source a{font-we
 <p class="result" aria-live="polite">每百件合格品的接管工时减少 25%</p>
 <small>每百件接管分钟数 = 次数 × 平均秒数 ÷ 60 ÷ 合格件数 × 100。每次达到 60 秒时，工时便持平。以上为假设数据，仅计算人工接管时间。</small>
 </div>
-
-<div class="refs"><a target="_blank" rel="noreferrer" href="https://www.pi.website/blog/partner">Weave 署名案例 ↗</a></div><button class="less" type="button">收起文章 ↑</button></div></details></article><article id="story-2026-12-31-2" data-section="真机工程" data-tone="2"><details><summary>
-<span class="glyph"><svg class="use " aria-hidden="true" viewBox="0 0 24 24"><use href="#icon2"/></svg></span>
-<div class="meta"><b>真机工程</b><span>Physical Intelligence</span></div>
-<h3>停机后，先找谁来复现问题？</h3><p class="excerpt">现场工程师采集日志、复现故障，部署软件工程师优化遥操作界面。两份岗位说明揭示了停机时间可以怎样拆分。</p></summary>
-<div class="full"><small>2026.12.31 · 岗位查阅</small>
-<p>Physical Intelligence 的现场工程岗位写明了接收问题、采集诊断数据、复现故障和判断软硬件原因等职责。部署软件岗位则涉及系统保护、遥操作界面和延迟优化。</p><p><b>本刊解读</b>两份岗位说明给出了拆分停机时间的方法。现场工程师要查出设备为什么停下，软件工程师可以缩短操作员接手后的响应时间。招聘页能说明分工，无法据此判断实际团队人数或招聘增幅。</p>
-<p><b>下一步看什么</b>在同一张工单记录报警、接单、首次有效操作和恢复生产四个时间点。分别计算各段耗时的中位数和第 95 百分位，找出长时间停机发生在哪一段。</p>
-<div class="refs"><a target="_blank" rel="noreferrer" href="https://jobs.ashbyhq.com/physicalintelligence/567d620f-7600-4e35-9edd-f41ed4db45ce">现场工程岗位 ↗</a><a target="_blank" rel="noreferrer" href="https://jobs.ashbyhq.com/physicalintelligence/1e8a741a-d415-4c34-9ac8-eda4c5393e41">部署软件岗位 ↗</a></div><button class="less" type="button">收起文章 ↑</button></div></details></article><article id="story-2026-12-31-3" data-section="商业交付" data-tone="0"><details><summary>
-<span class="glyph"><svg class="use " aria-hidden="true" viewBox="0 0 24 24"><use href="#icon0"/></svg></span>
-<div class="meta"><b>商业交付</b><span>优必选</span></div>
-<h3>累计下线突破 5,000 台，客户用了多久？</h3><p class="excerpt">下线数量记录生产进度。跟踪同一批设备的到货、验收和持续运行，才能看清客户实际用了多少台。</p></summary>
-<div class="full"><small>2026.12.27 · 公开报道</small>
-<p>上海证券报·中国证券网等媒体报道，优必选工业人形机器人累计下线突破 5,000 台。这个数字统计生产端的累计进度。同一场下线活动被多家媒体报道，也只能计作一次事件。</p><p><b>本刊解读</b>要判断交付质量，需要把同一批设备的出厂、到货、客户验收和持续运行记录连起来。仅凭下线数，算不出当年销量、验收率或单班在岗率。</p>
-<p><b>下一步看什么</b>跟踪同一客户、同一型号的后续订单。若披露部署数量，先核对是否包含试用机、替换机和备用机，再比较每百小时停机次数。</p>
-<div class="refs"><a target="_blank" rel="noreferrer" href="https://www.cnstock.com/commonDetail/848052">上海证券报·中国证券网 ↗</a><a target="_blank" rel="noreferrer" href="https://finance.sina.com.cn/tech/shenji/2026-12-27/doc-inkfpstm5413653.shtml">新浪科技 ↗</a></div><button class="less" type="button">收起文章 ↑</button></div></details></article><article id="story-2026-12-31-4" data-section="研究与开源" data-tone="3"><details><summary>
-<span class="glyph"><svg class="use " aria-hidden="true" viewBox="0 0 24 24"><use href="#icon3"/></svg></span>
-<div class="meta"><b>研究与开源</b><span>Gamma-Zero</span></div>
-<h3>边走边拿，先预测手会碰到哪里</h3><p class="excerpt">Gamma-Zero 先预测手与物体的交互轨迹，再生成全身动作。换个起点，手还能对准同一只杯子吗？</p></summary>
-<div class="full"><small>2026.12.28 · 论文首版</small>
-<p>Gamma-Zero 先预测第一视角画面与交互轨迹，再生成全身动作，由控制器执行。作者报告使用超过 1.1 万小时的第一视角操作示范，各段示范的动作标注程度不同。项目仓库提供推理代码、模型和基准结果入口。</p><p><b>本刊解读</b>拿同一个杯子，可以侧身靠近，也可以多走半步。把手与物体的交互位置单独表示，让我们能分别检查目标判断和落脚位置。示范总时长不能直接换算成人形机器人真机训练时长。</p>
-<p><b>下一步看什么</b>固定杯子与起点做基准，再分别改变杯柄朝向、机器人起点和两者组合。把找错目标、碰倒杯子和抓空分开计数。</p>
-<div class="refs"><a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2612.44265">论文与版本 ↗</a><a target="_blank" rel="noreferrer" href="https://github.com/Gamma-Robot/Gamma-Zero">项目仓库 ↗</a></div><button class="less" type="button">收起文章 ↑</button></div></details></article><article id="story-2026-12-31-5" data-section="研究与开源" data-tone="3"><details><summary>
-<span class="glyph"><svg class="use " aria-hidden="true" viewBox="0 0 24 24"><use href="#icon3"/></svg></span>
-<div class="meta"><b>研究与开源</b><span>CoRA-VTLA</span></div>
-<h3>触觉读数相似，应该继续推还是退回来？</h3><p class="excerpt">刚接触物体和连续推进受阻，指尖读数可能很像。CoRA-VTLA 把动作历史也交给模型，帮助它判断下一步。</p></summary>
-<div class="full"><small>2026.11.18 · 论文回看</small>
-<p>CoRA-VTLA 将之前的动作和接触变化一起建模。论文报告，在三项 MuJoCo 仿真任务中，使用相同传感器输入时，直接融合触觉的平均成功率为 50%，新方法为 73.33%。另外三项真机任务的平均成功率为 66.7%。</p><p><b>本刊解读</b>单次接触读数可能对应刚刚碰到，也可能对应连续推进受阻。动作历史能帮助区分这两种情况。两组实验的任务不同，直接用仿真均值减去真机均值，无法测出迁移损失。</p>
-<p><b>下一步看什么</b>保持当前画面和接触读数相近，构造刚接触与连续受阻两种历史。比较保留和移除历史后，错误推进与自主解卡分别发生多少次。</p>
-<div class="refs"><a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2611.23963v1">论文首版与实验口径 ↗</a></div><button class="less" type="button">收起文章 ↑</button></div></details></article><article id="story-2026-12-31-6" data-section="研究与开源" data-tone="3"><details><summary>
-<span class="glyph"><svg class="use " aria-hidden="true" viewBox="0 0 24 24"><use href="#icon3"/></svg></span>
-<div class="meta"><b>研究与开源</b><span>RS2R · Persim Labs</span></div>
-<h3>一个选段零错音，换台琴还要练几遍？</h3><p class="excerpt">研究团队在同一台琴上反复校准，逐步消除错音。换设备后还需要多少真机时间，决定了这套方法能否低成本复制。</p></summary>
-<div class="full"><small>2026.12.29 · 预印本</small>
-<p>Hanjiang Hu 等人的 RS2R 用真机轨迹反复校准模拟器，再在仿真中学习动作修正。团队报告，机器人演奏《致爱丽丝》的一个选段时，经过五轮迭代，错音数从 93 降到零。</p><p><b>本刊解读</b>这项结果说明同一任务可以通过多轮校准改善。对准备复制工位的团队而言，还需要测量换设备后的重新校准成本。一个选段的成绩回答不了这个问题。</p>
-<p><b>下一步看什么</b>先在原琴上复测，再用另一台琴直接测试。随后给各方案相同的真机时间，比较首次达标前需要的尝试次数和人工分钟数。</p>
-<div class="refs"><a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2612.46234">RS2R 论文 ↗</a></div><button class="less" type="button">收起文章 ↑</button></div></details></article><article id="story-2026-12-31-7" data-section="研究者作品" data-tone="4"><details><summary>
-<span class="glyph"><svg class="use " aria-hidden="true" viewBox="0 0 24 24"><use href="#icon4"/></svg></span>
-<div class="meta"><b>研究者作品</b><span>Yifu Yuan</span></div>
-<h3>从指出一个位置，到每一步都能找回目标</h3><p class="excerpt">把首次定位和跨视角追踪分开测，能看出机器人从哪一步开始认错物体。两篇相关研究分别给出了线索。</p></summary>
-<div class="full"><small>2025–2026 · 论文对读</small>
-<p>Yifu Yuan 第一署名的 Embodied-R1 以指点作为不同机器人可共享的中间表示。其参与的 RoboPIN 进一步讨论多步推理中，怎样让模型持续对应到图像里的具体对象和空间位置。</p><p><b>本刊解读</b>读这两篇论文，可以把一次抓错物体拆成两个问题。最开始有没有指对？换个视角后，模型还能不能指回同一个物体？只看最后一次抓取结果，很难定位是在哪一步出了错。</p>
-<p><b>下一步看什么</b>给同一场景放两个外观相近的杯子，改变相机视角。分别测首次定位准确率、跨视角保持率和最终抓取成功率。</p>
-<div class="refs"><a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2508.13998">Embodied-R1 ↗</a><a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2606.15753">RoboPIN ↗</a></div><button class="less" type="button">收起文章 ↑</button></div></details></article><article id="story-2026-12-31-8" data-section="研究者作品" data-tone="4"><details><summary>
-<span class="glyph"><svg class="use " aria-hidden="true" viewBox="0 0 24 24"><use href="#icon4"/></svg></span>
-<div class="meta"><b>研究者作品</b><span>Luyang Zhao</span></div>
-<h3>有限的安装空间，能换来多大行程？</h3><p class="excerpt">研究者借鉴啄木鸟舌骨的收纳方式，设计可折叠的气动肌肉。把它装进机械手前，还要看带负载时的有效行程。</p></summary>
-<div class="full"><small>2026 · 期刊论文</small>
-<p>Linquan Song 等人设计了一种受啄木鸟舌骨结构启发的气动肌肉，用不同的折纸构型调节运动表现。论文贡献说明列出合作者 Luyang Zhao 参与研究指导和文稿审阅。</p><p><b>本刊解读</b>把这样的执行器装到机械手上，设计者要同时权衡安装长度、负载和有效行程。只比较空载变形幅度，可能高估它带着工具工作时的可用范围。</p>
-<p><b>下一步看什么</b>把安装空间和供气压力固定，在多档负载下测量行程和回位时间，再比较重复循环后的变化。</p>
-<div class="refs"><a target="_blank" rel="noreferrer" href="https://www.sciencedirect.com/science/article/pii/S1385894726106706">Chemical Engineering Journal · 论文及作者分工 ↗</a></div><button class="less" type="button">收起文章 ↑</button></div></details></article>
-<div class="empty" hidden>没有匹配的观察。 <button class="less-reset">清除筛选</button></div></div><aside id="side-issue-2026-12-31" class="numbers"><div class="side"><div class="side-title"><h2>关键数字</h2><small>点击查看出处</small></div><a class="metric" href="#story-2026-12-31-1"><strong>50%</strong><b>每批衣物的人工接管次数降幅</b><small>Weave 的叠衣对照，未报告节省工时。</small></a><a class="metric" href="#story-2026-12-31-3"><strong>5,000 台</strong><b>工业人形机器人累计下线规模</b><small>优必选生产进度，客户验收数仍待查。</small></a><a class="metric" href="#story-2026-12-31-6"><strong>5 轮</strong><b>一个钢琴选段的校准轮数</b><small>RS2R 团队报告，错音从 93 次降到零。</small></a></div><div class="side"><div class="side-title"><h2>本期目录</h2></div><div class="related"><a href="#story-2026-12-31-1">叠完一筐衣服，要人帮几次？ →</a><a href="#story-2026-12-31-2">停机后，先找谁来复现问题？ →</a><a href="#story-2026-12-31-3">累计下线突破 5,000 台，客户用了多久？ →</a><a href="#story-2026-12-31-4">边走边拿，先预测手会碰到哪里 →</a><a href="#story-2026-12-31-5">触觉读数相似，应该继续推还是退回来？ →</a><a href="#story-2026-12-31-6">一个选段零错音，换台琴还要练几遍？ →</a><a href="#story-2026-12-31-7">从指出一个位置，到每一步都能找回目标 →</a><a href="#story-2026-12-31-8">有限的安装空间，能换来多大行程？ →</a></div></div></aside></div></div>
-<footer><p>每三天追踪，有可核实的进展时刊发。各篇附原始资料，论文数据沿用作者报告，本刊未独立复现。</p><a href="#top">回到顶部 ↑</a><a href="https://github.com/mancomao/robotics-field-insights">GitHub ↗</a></footer>
+</details>
+<div class="tail"><a target="_blank" rel="noreferrer" href="https://www.pi.website/blog/partner">Weave 署名案例 ↗</a></div></article><article id="story-2026-12-31-2" data-added="2026-12-31" data-search="停机后，先找谁来复现问题？ 真机工程">
+<div class="by"><span aria-hidden="true" class="avatar t1">P</span>
+<strong>Physical Intelligence</strong><small>2026.12.31 · 岗位查阅</small></div>
+<p>机器人停了，谁去现场找原因？这家公司把工作拆给两个岗位。现场工程师接工单、复现故障，分清是硬件、软件还是操作出了问题。部署软件工程师负责让人能远程接手，把操作延迟降下来。</p>
+<div class="tail"><a target="_blank" rel="noreferrer" href="https://jobs.ashbyhq.com/physicalintelligence/567d620f-7600-4e35-9edd-f41ed4db45ce">现场工程岗位 ↗</a><a class="secondary" target="_blank" rel="noreferrer" href="https://jobs.ashbyhq.com/physicalintelligence/1e8a741a-d415-4c34-9ac8-eda4c5393e41">部署软件岗位 ↗</a></div></article><article id="story-2026-12-31-3" data-added="2026-12-31" data-search="累计下线突破 5,000 台，客户用了多久？ 商业交付">
+<div class="by"><span aria-hidden="true" class="avatar t3">优</span>
+<strong>优必选</strong><small>2026.12.27 · 公开报道</small></div>
+<p>优必选公布的 5,000 台，数的是累计走下生产线的工业人形机器人。客户验收了多少台？又有多少台每天都在上班？这次披露没给出这两个数。</p>
+<div class="tail"><a target="_blank" rel="noreferrer" href="https://www.cnstock.com/commonDetail/848052">上海证券报·中国证券网 ↗</a><a class="secondary" target="_blank" rel="noreferrer" href="https://finance.sina.com.cn/tech/shenji/2026-12-27/doc-inkfpstm5413653.shtml">新浪科技 ↗</a></div></article><article id="story-2026-12-31-4" data-added="2026-12-31" data-search="边走边拿，先预测手会碰到哪里 研究与开源">
+<div class="by"><span aria-hidden="true" class="avatar t4">G</span>
+<strong>Gamma-Zero</strong><small>2026.12.28 · 论文首版</small></div>
+<p>人形机器人边走边拿杯子，可以侧身伸手，也可以多走半步。Gamma-Zero 先预测手要在哪儿碰到杯子，再安排全身动作。团队用到的 1.1 万多小时示范，不能直接算成人形机器人上机练习的时间。</p>
+<div class="tail"><a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2612.44265">论文与版本 ↗</a><a class="secondary" target="_blank" rel="noreferrer" href="https://github.com/Gamma-Robot/Gamma-Zero">项目仓库 ↗</a></div></article><article id="story-2026-12-31-5" data-added="2026-12-31" data-search="触觉读数相似，应该继续推还是退回来？ 研究与开源">
+<div class="by"><span aria-hidden="true" class="avatar t1">C</span>
+<strong>CoRA-VTLA</strong><small>2026.11.18 · 论文回看</small></div>
+<p>插零件时，指尖刚碰到孔边，和已经顶住推了好几次，触觉读数可能差不多。研究团队让机器人记住刚才怎么推、阻力怎么变。在三项仿真任务里，平均成功率从 50% 提高到 73.33%。</p>
+<div class="tail"><a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2611.23963v1">论文首版与实验口径 ↗</a></div></article><article id="story-2026-12-31-6" data-added="2026-12-31" data-search="一个选段零错音，换台琴还要练几遍？ 研究与开源">
+<div class="by"><span aria-hidden="true" class="avatar t1">R</span>
+<strong>RS2R · Persim Labs</strong><small>2026.12.29 · 预印本</small></div>
+<p>机器人在一段钢琴曲里弹错 93 次。研究团队让它用每次真机弹奏的偏差去修正模拟器，再回到琴上试。五轮后，这段曲子零错音。换一台琴还要练多久，这次实验没回答。</p>
+<div class="tail"><a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2612.46234">RS2R 论文 ↗</a></div></article><article id="story-2026-12-31-7" data-added="2026-12-31" data-search="从指出一个位置，到每一步都能找回目标 研究者作品">
+<div class="by"><span aria-hidden="true" class="avatar t3">Y</span>
+<strong>Yifu Yuan</strong><small>2025–2026 · 论文对读</small></div>
+<p>桌上有两个相似的杯子，机器人抓错了，可能一开始就认错，也可能换了视角就跟丢了。把 Yifu Yuan 参与的两篇工作放在一起看，可以把第一次指认和后来的跟踪分开测试。</p>
+<div class="tail"><a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2508.13998">Embodied-R1 ↗</a><a class="secondary" target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2606.15753">RoboPIN ↗</a></div></article><article id="story-2026-12-31-8" data-added="2026-12-31" data-search="有限的安装空间，能换来多大行程？ 研究者作品">
+<div class="by"><span aria-hidden="true" class="avatar t3">L</span>
+<strong>Luyang Zhao</strong><small>2026 · 期刊论文</small></div>
+<p>啄木鸟能把很长的舌骨弯起来收好。研究团队借用了这个办法，让一段气动肌肉在有限空间里缩回更长的距离。真要装上机械手，还得看挂上工具以后，它能拉动多远。</p>
+<div class="tail"><a target="_blank" rel="noreferrer" href="https://www.sciencedirect.com/science/article/pii/S1385894726106706">Chemical Engineering Journal · 论文及作者分工 ↗</a></div></article></div>
+<div id="empty" hidden>没有匹配的内容。 <button>清除筛选</button></div>
+</section>
+<footer><span>周一、三、六 20:00 追踪，有可核实的新进展时更新。</span><a href="https://github.com/mancomao/robotics-field-insights">GitHub ↗</a><a href="#top">回到顶部 ↑</a></footer>
 </main>
 <script>
-const $=(selector,base=document)=>base.querySelector(selector);
-const all=(selector,base=document)=>Array.from(base.querySelectorAll(selector));
-const archive=$('#archive');
-function filterPanel(panel){
- const q=$('input[type=search]',panel), filters=all('[data-filter]',panel), rows=all('article',panel);
- const apply=()=>{
-  const terms=q.value.toLowerCase().trim().split(/\s+/), cat=$('.active[data-filter]',panel)?.dataset.filter;
-  let count=0;
-  for(const item of rows){
-   item.hidden=!!((cat&&item.dataset.section!==cat)||!terms.every(t=>item.textContent.toLowerCase().includes(t)));
-   if(!item.hidden)count++;
-  }
-  $('.total',panel).textContent=count+' 篇';
-  $('.empty',panel).hidden=!!count;
- };
- for(const b of filters)b.onclick=()=>{
-  for(const x of filters){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))}
-  apply();
- };
- q.oninput=apply;
- panel.reset=()=>{q.value='';filters[0]?.click();apply()};
- $('.empty button',panel).onclick=panel.reset;
- apply();
-}
-all('.panel').forEach(filterPanel);
-function reveal(article){
- article.closest('.panel').reset();
- $('details',article).open=true;
- article.scrollIntoView({block:'start'});$('summary',article).focus({preventScroll:true});
-}
-for(const b of all('details .less'))b.onclick=()=>{
- const details=b.closest('details');details.open=false;$('summary',details).focus();details.scrollIntoView({block:'nearest'});
-};
-for(const hero of all('.hero')){
- const slides=all('.lead',hero), dots=all('.dots button',hero);
- function choose(i){
-  slides.forEach((s,k)=>s.hidden=i!==k);
-  dots.forEach((b,k)=>{b.classList.toggle('active',i===k);b.setAttribute('aria-pressed',String(k===i))});
-  for(const part of all('[data-focus]',hero.closest('.edition')))part.hidden=Number(part.dataset.focus)!==i;
+const query=document.querySelector('input'),day=document.querySelector('select');
+const cards=Array.from(document.querySelectorAll('article'));
+function filter(){
+ const words=query.value.toLowerCase().trim().split(/\s+/);
+ let n=0;
+ for (const el of cards) {
+   const hay=(el.textContent+' '+el.dataset.search).toLowerCase();
+   el.hidden=!!((day.value&&day.value!==el.dataset.added)||!words.every(word=>hay.includes(word)));
+   if(!el.hidden)n++;
  }
- dots.forEach((b,k)=>b.onclick=()=>choose(k));choose(0);
+ for(const el of document.querySelectorAll('.group'))el.hidden=!el.querySelector('article:not([hidden])');
+ document.getElementById('count').textContent=n+' 条';
+ document.getElementById('empty').hidden=n>0;
 }
-for(const box of all('.demo')){
- const slider=$('input',box), bars=all('i',box);
+function reset(){query.value=day.value='';filter()}
+query.oninput=day.onchange=filter;
+document.querySelector('#empty button').onclick=reset;
+function route(){
+ const hash=location.hash.slice(1), card=document.getElementById(hash);
+ const match=hash.match(/^(?:(?:list-|side-)?issue-)?(\d{4}-\d{2}-\d{2})$/);
+ if(match){day.value=match[1];query.value='';filter();scrollTo(0,0)}
+ if(card?.matches('article')){reset();card.scrollIntoView()}
+ 
+}
+window.addEventListener('hashchange',route);filter();route();
+
+for(const box of document.querySelectorAll('.demo')){
+ const slider=box.querySelector('input'), bars=box.querySelectorAll('i');
  slider.oninput=()=>{
   const sec=Number(slider.value), after=sec/6, diff=(60-sec)/60*100;
-  $('output',box).textContent=sec+' 秒';
+  box.querySelector('output').textContent=sec+' 秒';
   bars[0].style.width=1000/Math.max(10,after)+'%';
   bars[1].style.width=100*after/Math.max(10,after)+'%';
-  $('.minutes',box).textContent=Number(after.toFixed(2))+' 分钟';
-  $('.result,.change',box).textContent='每百件合格品的接管工时'+(diff===0?'持平':(diff>0?'减少 ':'增加 ')+Number(Math.abs(diff).toFixed(1))+'%');
+  box.querySelector('.minutes').textContent=Number(after.toFixed(2))+' 分钟';
+  box.querySelector('.result').textContent='每百件合格品的接管工时'+(diff===0?'持平':(diff>0?'减少 ':'增加 ')+Number(Math.abs(diff).toFixed(1))+'%');
  };slider.oninput();
 }
-
-function route(){
- const target=document.getElementById(location.hash.slice(1));
- const issue=target?.closest('.edition')||document.getElementById(archive.value);
- archive.value=issue.id;
- for(const el of all('.edition'))el.hidden=el!==issue;
- const article=target?.closest('article');
- if(article)reveal(article);
- else if(target?.matches('.panel,.numbers'))target.scrollIntoView();
- else window.scrollTo(0,0);
- for(const a of all('.tabs a[data-target]'))a.href='#'+a.dataset.target+'-'+issue.id;
-}
-archive.onchange=()=>location.hash=archive.value;
-document.addEventListener('click',e=>{
- const a=e.target.closest('a[href^="#"]');
- if(a&&a.hash===location.hash){e.preventDefault();route()}
-});
-window.onhashchange=route;route();
 </script></body></html>
